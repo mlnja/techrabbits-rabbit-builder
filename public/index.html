@@ -110,7 +110,7 @@ function random(){
 }
 function toPng(size=1080){
   return new Promise((res,rej)=>{
-    const svg=compose().replace(/<svg([^>]*?)width="[^"]*"/,'<svg$1').replace('<svg',`<svg width="${size}" height="${size}"`);
+    const svg=compose().replace(/<svg\b[^>]*>/,m=>m.replace(/\s(width|height)="[^"]*"/g,'').replace('<svg',`<svg width="${size}" height="${size}"`));
     const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));const im=new Image();
     im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=size;const x=c.getContext('2d');
       if(sel.bg==='none'){x.fillStyle='#ffffff';x.fillRect(0,0,size,size)}
