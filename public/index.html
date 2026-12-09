@@ -75,9 +75,18 @@ button{font:inherit;color:inherit;cursor:pointer}
  .tabbar{top:var(--stageH,0px)}
  .grid{grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
 }
+#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(120% 90% at 50% 40%,hsl(220 40% 20%),hsl(220 55% 10%) 70%);transition:opacity .45s ease,visibility .45s}
+#splash.done{opacity:0;visibility:hidden}
+#splash img{width:132px;height:132px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+#splash b{font:700 34px/1 'Playfair Display',Georgia,serif;color:hsl(45 80% 60%)}
+#splash i{display:block;width:160px;height:4px;border-radius:4px;background:hsl(220 15% 95% / .15);overflow:hidden;position:relative}
+#splash i::after{content:'';position:absolute;inset:0;width:40%;border-radius:4px;background:hsl(45 80% 55%);animation:ld 1.1s ease-in-out infinite}
+@keyframes ld{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+@media(prefers-reduced-motion:no-preference){#splash img{animation:hop 1.1s ease-in-out infinite}@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}}}
 </style>
 </head>
 <body>
+<div id="splash" role="status" aria-label="Загрузка"><img src="mascot.png" alt=""><b>TechRabbits</b><i></i></div>
 <header class="hero"><div class="container">
  <p class="eyebrow">TechRabbits · конструктор маскота</p>
  <h1>Собери своего <em>кролика</em></h1>
@@ -191,9 +200,11 @@ $('tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;sel[tab]=b.dataset.id;render();drawGrid()});
 addEventListener('hashchange',()=>{if(D&&readHash()){render();drawGrid()}});
 (async()=>{
-  try{const r=await fetch('data.json');D=await r.json()}catch(e){$('load').textContent='Не удалось загрузить детали. Обнови страницу.';return}
+  try{const r=await fetch('data.json');D=await r.json()}catch(e){$('load').textContent='Не удалось загрузить детали. Обнови страницу.';$('splash').classList.add('done');return}
   for(const s of D.slots)sel[s.key]=D.defaults[s.key]||s.options[0].id;
   readHash();drawTabs();drawGrid();render();
+  try{await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))])}catch(e){}
+  $('splash').classList.add('done');
 })();
 setTimeout(async()=>{try{if(window.claude&&claude.use)dl=await claude.use('downloads')}catch(e){}},0);
 }
