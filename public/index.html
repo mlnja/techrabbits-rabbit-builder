@@ -31,7 +31,7 @@ h1 em{font-style:normal;color:var(--hero-acc)}
 .frame{aspect-ratio:1;background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:0 18px 40px -22px hsl(220 30% 10% / .35);position:relative}
 .frame svg{width:100%;height:100%;display:block}
 .frame.empty{background:conic-gradient(var(--sec) 25%,var(--card) 0 50%,var(--sec) 0 75%,var(--card) 0) 0 0/40px 40px}
-.acts{display:flex;gap:8px;margin-top:14px;flex-wrap:nowrap}.acts .btn{flex:1 1 auto;justify-content:center;white-space:nowrap;padding:0 12px}.acts .btn.ico{flex:0 0 auto}
+.acts{display:flex;gap:10px;margin-top:14px;justify-content:center}
 button{font:inherit;color:inherit;cursor:pointer}
 .btn{min-height:44px;padding:0 18px;border-radius:calc(var(--r) - 2px);border:1px solid var(--border);background:var(--card);font-weight:600;display:inline-flex;align-items:center;gap:8px;transition:border-color .15s,color .15s,background .15s}
 .btn:hover{border-color:var(--gold);color:hsl(45 80% 35%)}
@@ -40,6 +40,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn:focus-visible,.opt:focus-visible,.tab:focus-visible{outline:3px solid hsl(45 80% 55% / .6);outline-offset:2px}
 .btn:active{transform:translateY(1px)}
 .note{min-height:1.5em;margin:8px 4px 0;color:var(--mut);font-size:14px}
+.tabbar{position:sticky;top:0;z-index:3;background:var(--bg);padding:8px 0;margin-top:-8px}
 .tabs{display:flex;gap:4px;overflow-x:auto;padding:4px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);scrollbar-width:none}
 .tab{flex:none;min-height:40px;padding:0 13px;border:0;border-radius:calc(var(--r) - 2px);background:transparent;font-weight:600;color:var(--mut);transition:color .15s,background .15s}
 .tab:hover{color:var(--fg)}
@@ -51,7 +52,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .opt:hover{border-color:hsl(45 80% 55% / .5);box-shadow:0 8px 20px -12px hsl(220 30% 10% / .3)}
 .opt[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold);background:hsl(45 80% 55% / .06)}
 .loading{grid-column:1/-1;padding:40px 0;color:var(--mut)}
-.btn.ico{padding:0 13px}.btn.ico svg{width:20px;height:20px}
+.btn.ico{width:52px;height:52px;padding:0;justify-content:center;flex:none}.btn.ico svg{width:22px;height:22px}
 #fs{cursor:zoom-out;position:fixed;inset:0;z-index:50;display:none;background:radial-gradient(120% 90% at 30% 40%,var(--navy-l),var(--navy) 70%);color:var(--hero-fg);padding:clamp(16px,3vw,40px);align-items:center;justify-content:center;gap:clamp(20px,5vw,80px)}
 #fs.on{display:flex}
 #fs .rab{height:min(92vh,62vw);aspect-ratio:1;border-radius:var(--r);overflow:hidden;box-shadow:0 30px 80px -30px #000;background:var(--card)}
@@ -69,8 +70,9 @@ button{font:inherit;color:inherit;cursor:pointer}
  .wrap{grid-template-columns:minmax(0,1fr);padding-top:10px}
  .stage{top:0;z-index:2;background:var(--bg);padding:6px 16px 4px;margin:0 -16px}
  .frame{width:min(100%,44vh);margin:0 auto}
- .acts{justify-content:center;flex-wrap:nowrap;gap:6px}.btn{flex:1 1 auto;padding:0 10px;font-size:14px;justify-content:center}.wide{display:none}
+ .btn.ico{width:48px;height:48px}
  .note{text-align:center}
+ .tabbar{top:var(--stageH,0px)}
  .grid{grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
 }
 </style>
@@ -85,16 +87,15 @@ button{font:inherit;color:inherit;cursor:pointer}
  <section class="stage" aria-label="Кролик">
   <div class="frame" id="frame" role="img" aria-label="Твой кролик"><div class="loading" id="load">Загружаю детали…</div></div>
   <div class="acts">
-   <button class="btn" id="rnd" type="button">Случайный</button>
-   <button class="btn main" id="save" type="button">Сохранить<span class="wide"> PNG</span></button>
-   <button class="btn" id="share" type="button" hidden>Поделиться</button>
-   <button class="btn" id="link" type="button">Ссылка</button>
-   <button class="btn ico" id="full" type="button" aria-label="На весь экран" title="На весь экран"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+   <button class="btn ico" id="rnd" type="button" aria-label="Случайный кролик" title="Случайный кролик"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="8.5" cy="8.5" r="1.1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor"/><circle cx="12" cy="12" r="1.1" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.1" fill="currentColor"/></svg></button>
+   <button class="btn ico main" id="save" type="button" aria-label="Сохранить PNG" title="Сохранить PNG"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg></button>
+   <button class="btn ico" id="share" type="button" aria-label="Поделиться" title="Поделиться"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button>
+   <button class="btn ico" id="full" type="button" aria-label="На весь экран" title="На весь экран"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   </div>
   <p class="note" id="note" aria-live="polite"></p>
  </section>
  <section aria-label="Детали">
-  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="tabbar"><div class="tabs" id="tabs" role="tablist"></div></div>
   <div class="grid" id="grid"></div>
  </section>
 </div>
@@ -173,13 +174,18 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('fs').classList.c
 const onFsc=()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement)&&$('fs').classList.contains('on'))closeFull()};
 document.addEventListener('fullscreenchange',onFsc);document.addEventListener('webkitfullscreenchange',onFsc);
 $('share').addEventListener('click',async()=>{
-  try{const f=new File([await toPng()],fname(),{type:'image/png'});await navigator.share({files:[f],title:'Мой кролик',url:location.href})}
-  catch(e){if(e&&e.name!=='AbortError')note('Поделиться не вышло, попробуй «Сохранить PNG»')}
-});
-$('link').addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText(location.href);note('Ссылка на этого кролика скопирована')}catch(e){note(location.href)}
+  const url=shareUrl();
+  if(!window.claude&&navigator.share){
+    try{const f=new File([await toPng()],fname(),{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'Мой кролик',url});
+      else await navigator.share({title:'Мой кролик',url});return}
+    catch(e){if(e&&e.name==='AbortError')return}
+  }
+  try{await navigator.clipboard.writeText(url);note('Ссылка на этого кролика скопирована')}catch(e){note(url)}
 });
 $('rnd').addEventListener('click',random);
+const stH=()=>{const st=document.querySelector('.stage');document.documentElement.style.setProperty('--stageH',(getComputedStyle(st).position==='sticky'&&innerWidth<=820?st.offsetHeight:0)+'px')};
+if(window.ResizeObserver)new ResizeObserver(stH).observe(document.querySelector('.stage'));addEventListener('resize',stH);
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;tab=b.dataset.k;drawTabs();drawGrid()});
 $('tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const k=D.slots.map(s=>s.key);let i=k.indexOf(tab)+(e.key==='ArrowRight'?1:-1);tab=k[(i+k.length)%k.length];drawTabs();drawGrid();document.querySelector(`.tab[data-k="${tab}"]`).focus()});
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;sel[tab]=b.dataset.id;render();drawGrid()});
@@ -188,7 +194,6 @@ addEventListener('hashchange',()=>{if(D&&readHash()){render();drawGrid()}});
   try{const r=await fetch('data.json');D=await r.json()}catch(e){$('load').textContent='Не удалось загрузить детали. Обнови страницу.';return}
   for(const s of D.slots)sel[s.key]=D.defaults[s.key]||s.options[0].id;
   readHash();drawTabs();drawGrid();render();
-  try{const t=new File([new Blob(['x'])],'t.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[t]})&&!window.claude)$('share').hidden=false}catch(e){}
 })();
 setTimeout(async()=>{try{if(window.claude&&claude.use)dl=await claude.use('downloads')}catch(e){}},0);
 }
