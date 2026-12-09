@@ -21,11 +21,6 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--sans);overflow-x:clip}
 .container{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
-nav.top{background:var(--navy);border-bottom:1px solid hsl(45 80% 55% / .1)}
-nav.top .container{display:flex;align-items:center;justify-content:space-between;padding-block:14px}
-.brand{display:flex;align-items:center;gap:8px;color:var(--hero-fg);text-decoration:none}
-.brand img{width:32px;height:32px}
-.brand span{font:700 20px/1 var(--display)}
 .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--navy),var(--navy-l),var(--navy));padding:clamp(22px,4vw,44px) 0 clamp(20px,3.5vw,38px)}
 .eyebrow{margin:0 0 8px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--hero-acc)}
 h1{margin:0;font:700 clamp(30px,4.6vw,52px)/1.1 var(--display);color:var(--hero-fg);text-wrap:balance}
@@ -36,7 +31,7 @@ h1 em{font-style:normal;color:var(--hero-acc)}
 .frame{aspect-ratio:1;background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:0 18px 40px -22px hsl(220 30% 10% / .35);position:relative}
 .frame svg{width:100%;height:100%;display:block}
 .frame.empty{background:conic-gradient(var(--sec) 25%,var(--card) 0 50%,var(--sec) 0 75%,var(--card) 0) 0 0/40px 40px}
-.acts{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.acts{display:flex;gap:8px;margin-top:14px;flex-wrap:nowrap}.acts .btn{flex:1 1 auto;justify-content:center;white-space:nowrap;padding:0 12px}.acts .btn.ico{flex:0 0 auto}
 button{font:inherit;color:inherit;cursor:pointer}
 .btn{min-height:44px;padding:0 18px;border-radius:calc(var(--r) - 2px);border:1px solid var(--border);background:var(--card);font-weight:600;display:inline-flex;align-items:center;gap:8px;transition:border-color .15s,color .15s,background .15s}
 .btn:hover{border-color:var(--gold);color:hsl(45 80% 35%)}
@@ -56,6 +51,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 .opt:hover{border-color:hsl(45 80% 55% / .5);box-shadow:0 8px 20px -12px hsl(220 30% 10% / .3)}
 .opt[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold);background:hsl(45 80% 55% / .06)}
 .loading{grid-column:1/-1;padding:40px 0;color:var(--mut)}
+.btn.ico{padding:0 13px}.btn.ico svg{width:20px;height:20px}
+#fs{cursor:zoom-out;position:fixed;inset:0;z-index:50;display:none;background:radial-gradient(120% 90% at 30% 40%,var(--navy-l),var(--navy) 70%);color:var(--hero-fg);padding:clamp(16px,3vw,40px);align-items:center;justify-content:center;gap:clamp(20px,5vw,80px)}
+#fs.on{display:flex}
+#fs .rab{height:min(92vh,62vw);aspect-ratio:1;border-radius:var(--r);overflow:hidden;box-shadow:0 30px 80px -30px #000;background:var(--card)}
+#fs .rab.empty{background:conic-gradient(var(--sec) 25%,var(--card) 0 50%,var(--sec) 0 75%,var(--card) 0) 0 0/40px 40px}
+#fs .rab svg{width:100%;height:100%;display:block}
+#fs .side{display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2vh,22px);text-align:center}
+#fs .side h2{margin:0;font:700 clamp(28px,4vw,56px)/1 var(--display);color:var(--hero-acc)}
+#fs .qr{background:#fff;padding:clamp(10px,1.4vw,18px);border-radius:var(--r);width:min(30vw,52vh,360px)}
+#fs .qr svg{display:block;width:100%;height:auto}
+#fs .side p{margin:0;color:hsl(220 15% 95% / .65);font-size:clamp(14px,1.4vw,18px)}
+@media(orientation:portrait){#fs{flex-direction:column;gap:3vh}#fs .rab{height:auto;width:min(92vw,58vh)}#fs .qr{width:min(42vw,24vh)}}
 @media(prefers-reduced-motion:no-preference){.opt:hover{transform:translateY(-2px)}.frame svg{animation:pop .25s ease-out}@keyframes pop{from{transform:scale(.97)}to{transform:none}}}
 @media(max-width:820px){
  .hero{padding:16px 0 14px}.eyebrow{font-size:11px;margin-bottom:4px}.hero p.sub{font-size:15px;margin-top:4px}
@@ -69,7 +76,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 </head>
 <body>
-<nav class="top"><div class="container"><a class="brand" href="./"><img src="mascot.png" alt="" width="32" height="32"><span>TR $$</span></a></div></nav>
 <header class="hero"><div class="container">
  <p class="eyebrow">TechRabbits · конструктор маскота</p>
  <h1>Собери своего <em>кролика</em></h1>
@@ -83,6 +89,7 @@ button{font:inherit;color:inherit;cursor:pointer}
    <button class="btn main" id="save" type="button">Сохранить<span class="wide"> PNG</span></button>
    <button class="btn" id="share" type="button" hidden>Поделиться</button>
    <button class="btn" id="link" type="button">Ссылка</button>
+   <button class="btn ico" id="full" type="button" aria-label="На весь экран" title="На весь экран"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   </div>
   <p class="note" id="note" aria-live="polite"></p>
  </section>
@@ -91,6 +98,11 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="grid" id="grid"></div>
  </section>
 </div>
+<div id="fs" role="dialog" aria-modal="true" aria-label="Кролик на весь экран">
+ <div class="rab" id="fsr"></div>
+ <div class="side"><h2>TechRabbits</h2><div class="qr" id="fsq"></div><p>Наведи камеру, чтобы собрать своего</p></div>
+</div>
+<script src="qrcode.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -143,6 +155,23 @@ $('save').addEventListener('click',async()=>{
     const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);note('Картинка сохранена');
   }catch(e){note('Не получилось сохранить картинку')}
 });
+const shareUrl=()=>window.claude?'https://claude.ai/artifact/AHQdcKn4LQnoZe5GNbNNxJ':location.href;
+function openFull(){
+  const fs=$('fs');$('fsr').innerHTML=compose();$('fsr').classList.toggle('empty',sel.bg==='none');
+  try{const q=qrcode(0,'M');q.addData(shareUrl());q.make();$('fsq').innerHTML=q.createSvgTag({cellSize:8,margin:0,scalable:true})}catch(e){$('fsq').textContent=''}
+  fs.classList.add('on');document.body.style.overflow='hidden';
+  try{const r=fs.requestFullscreen||fs.webkitRequestFullscreen;if(r){const p=r.call(fs);if(p&&p.catch)p.catch(()=>{})}}catch(e){}
+}
+function closeFull(){
+  $('fs').classList.remove('on');document.body.style.overflow='';
+  const fe=document.fullscreenElement||document.webkitFullscreenElement;
+  if(fe){try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}
+}
+$('full').addEventListener('click',openFull);
+$('fs').addEventListener('click',closeFull);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('fs').classList.contains('on'))closeFull()});
+const onFsc=()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement)&&$('fs').classList.contains('on'))closeFull()};
+document.addEventListener('fullscreenchange',onFsc);document.addEventListener('webkitfullscreenchange',onFsc);
 $('share').addEventListener('click',async()=>{
   try{const f=new File([await toPng()],fname(),{type:'image/png'});await navigator.share({files:[f],title:'Мой кролик',url:location.href})}
   catch(e){if(e&&e.name!=='AbortError')note('Поделиться не вышло, попробуй «Сохранить PNG»')}
