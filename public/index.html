@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Собери своего кролика</title>
+<meta name="claude:search" content="A dress-up toy for a cartoon rabbit mascot in sunglasses. Pick a background, glasses, a tech-logo cap, something to hold, clothes and shoes, see the rabbit update live, then save it as a PNG or copy a link to the combination. Bright pink-and-brown character-builder look, like an avatar maker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, confident, a toy rather than a form
+   IDEA: a sticker/avatar maker: the rabbit is the stage, parts are stickers to swap
+   PICTURE: the live rabbit, large, on its own scene card
+   COLOUR and TYPE: rabbit pink dominant, cocoa brown support, hot-pink accent; Rubik
+   LAYOUT: stage left + part picker right on desktop; on phones the stage sticks on top */
+:root{color-scheme:light dark;--bg:light-dark(#ffe3ec,#21121b);--card:light-dark(#fff,#2f1b27);--ink:light-dark(#2a1612,#fbe9ef);--mut:light-dark(#8a5a4a,#c9a3b0);--acc:#ff3f87;--brown:light-dark(#8a4b2a,#e0a37c);--line:light-dark(#f4c6d5,#4a2b3b);--tile:light-dark(#fff4f7,#3a2230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(14px,3vw,36px) max(4vw,12px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+header{grid-column:1/-1;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+h1{font-size:clamp(28px,4.4vw,48px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
+header p{margin:0;color:var(--mut)}
+.stage{position:sticky;top:14px}
+.frame{aspect-ratio:1;background:var(--card);border-radius:28px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(120,30,60,.45),inset 0 0 0 3px var(--line);position:relative}
+.frame svg{width:100%;height:100%;display:block}
+.frame.empty{background:conic-gradient(var(--tile) 25%,var(--card) 0 50%,var(--tile) 0 75%,var(--card) 0) 0 0/40px 40px}
+.acts{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{min-height:46px;padding:0 18px;border-radius:999px;border:0;background:var(--card);box-shadow:inset 0 0 0 2px var(--line);font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.btn.main{background:var(--acc);color:#fff;box-shadow:none}
+.btn:focus-visible,.opt:focus-visible,.tab:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn:active{transform:translateY(1px)}
+.note{min-height:1.5em;margin:8px 4px 0;color:var(--mut);font-size:14px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px;background:var(--card);border-radius:999px;box-shadow:inset 0 0 0 2px var(--line);scrollbar-width:none}
+.tab{flex:none;min-height:44px;padding:0 13px;border:0;border-radius:999px;background:transparent;font-weight:600;color:var(--mut)}
+.tab[aria-selected=true]{background:var(--brown);color:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:14px}
+.opt{border:0;padding:8px 6px 10px;border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 2px var(--line);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;line-height:1.2;text-align:center}
+.opt img,.opt .no{width:100%;aspect-ratio:1;border-radius:14px;background:var(--tile);object-fit:contain;display:block}
+.opt .no{display:grid;place-items:center;font-size:34px;color:var(--mut)}
+.opt[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--acc);background:light-dark(#fff0f5,#43233a)}
+.opt:hover{transform:translateY(-2px)}
+.loading{grid-column:1/-1;padding:40px 0;color:var(--mut)}
+@media(prefers-reduced-motion:no-preference){.opt,.btn{transition:transform .15s,box-shadow .15s}.frame svg{animation:pop .25s ease-out}@keyframes pop{from{transform:scale(.97)}to{transform:none}}}
+@media(max-width:820px){
+ .wrap{grid-template-columns:minmax(0,1fr);padding-top:10px}
+ header{gap:4px}
+ .stage{top:0;z-index:2;background:var(--bg);padding:6px 0 4px;margin:0 -12px;padding-inline:12px}
+ .frame{width:min(100%,44vh);margin:0 auto;border-radius:22px}
+ .acts{justify-content:center}
+ .acts{flex-wrap:nowrap;gap:6px}.btn{flex:1 1 auto;padding:0 10px;font-size:14px;justify-content:center}.wide{display:none}
+ .note{text-align:center}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header><h1>Собери своего кролика</h1><p>Выбирай фон, очки, шапку, обувь и всё остальное</p></header>
+ <section class="stage" aria-label="Кролик">
+  <div class="frame" id="frame" role="img" aria-label="Твой кролик"><div class="loading" id="load">Загружаю детали…</div></div>
+  <div class="acts">
+   <button class="btn" id="rnd" type="button">Случайный</button>
+   <button class="btn main" id="save" type="button">Сохранить<span class="wide"> PNG</span></button>
+   <button class="btn" id="share" type="button" hidden>Поделиться</button>
+   <button class="btn" id="link" type="button">Ссылка</button>
+  </div>
+  <p class="note" id="note" aria-live="polite"></p>
+ </section>
+ <section aria-label="Детали">
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="grid" id="grid"></div>
+ </section>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+let D=null,sel={},tab='bg',dl=null;
+const note=t=>{$('note').textContent=t;clearTimeout(note.t);note.t=setTimeout(()=>$('note').textContent='',4000)};
+function compose(){
+  let s=D.template;const parts={};
+  for(const sl of D.slots){const o=sl.options.find(o=>o.id===sel[sl.key])||sl.options[0];for(const[m,f]of Object.entries(o.parts))parts[m]=(parts[m]||'')+f}
+  for(const m of['GLASSES','ITEM','HEAD','OUTFIT','TOP','SHOES','BEHIND','BG'])s=s.replace('<!--'+m+'-->',parts[m]||(m==='GLASSES'?'<g id="glasses"></g>':''));
+  const dx=parseInt(parts.PAWDX||'0',10)||0;
+  return s.split('__PDXL__').join(String(-dx)).split('__PDXR__').join(String(dx));
+}
+function render(){
+  const f=$('frame');f.innerHTML=compose();f.classList.toggle('empty',sel.bg==='none');
+  writeHash();
+}
+function drawTabs(){
+  $('tabs').innerHTML=D.slots.map(s=>`<button class="tab" role="tab" type="button" data-k="${s.key}" aria-selected="${s.key===tab}">${s.label}</button>`).join('');
+}
+function drawGrid(){
+  const s=D.slots.find(s=>s.key===tab);
+  $('grid').innerHTML=s.options.map(o=>`<button class="opt" type="button" data-id="${o.id}" aria-pressed="${sel[tab]===o.id}">${o.thumb?`<img src="${o.thumb}" alt="" loading="lazy">`:'<span class="no">∅</span>'}<span>${o.name}</span></button>`).join('');
+}
+function writeHash(){
+  const code='r-'+D.slots.map(s=>Math.max(0,s.options.findIndex(o=>o.id===sel[s.key])).toString(36)).join('-');
+  if(location.hash!=='#'+code)history.replaceState(null,'','#'+code);
+}
+function readHash(){
+  const m=/^#r-([0-9a-z-]+)$/.exec(location.hash);if(!m)return false;
+  const ix=m[1].split('-');D.slots.forEach((s,i)=>{const o=s.options[parseInt(ix[i],36)];if(o)sel[s.key]=o.id});return true;
+}
+function random(){
+  for(const s of D.slots){const keepNone=s.key==='bg'?0.1:0.25;sel[s.key]=Math.random()<keepNone?s.options[0].id:s.options[1+Math.floor(Math.random()*(s.options.length-1))].id}
+  render();drawGrid();
+}
+function toPng(size=1080){
+  return new Promise((res,rej)=>{
+    const svg=compose().replace(/<svg([^>]*?)width="[^"]*"/,'<svg$1').replace('<svg',`<svg width="${size}" height="${size}"`);
+    const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));const im=new Image();
+    im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=size;const x=c.getContext('2d');
+      if(sel.bg==='none'){x.fillStyle='#ffffff';x.fillRect(0,0,size,size)}
+      x.drawImage(im,0,0,size,size);URL.revokeObjectURL(url);c.toBlob(b=>b?res(b):rej(new Error('png')),'image/png')};
+    im.onerror=e=>{URL.revokeObjectURL(url);rej(e)};im.src=url;
+  });
+}
+const fname=()=>'techrabbit-'+(location.hash.slice(1)||'rabbit')+'.png';
+$('save').addEventListener('click',async()=>{
+  try{const b=await toPng();
+    if(dl){await dl.save({filename:fname(),data:b});note('Готово');return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);note('Картинка сохранена');
+  }catch(e){note('Не получилось сохранить картинку')}
+});
+$('share').addEventListener('click',async()=>{
+  try{const f=new File([await toPng()],fname(),{type:'image/png'});await navigator.share({files:[f],title:'Мой кролик',url:location.href})}
+  catch(e){if(e&&e.name!=='AbortError')note('Поделиться не вышло, попробуй «Сохранить PNG»')}
+});
+$('link').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(location.href);note('Ссылка на этого кролика скопирована')}catch(e){note(location.href)}
+});
+$('rnd').addEventListener('click',random);
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;tab=b.dataset.k;drawTabs();drawGrid()});
+$('tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const k=D.slots.map(s=>s.key);let i=k.indexOf(tab)+(e.key==='ArrowRight'?1:-1);tab=k[(i+k.length)%k.length];drawTabs();drawGrid();document.querySelector(`.tab[data-k="${tab}"]`).focus()});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;sel[tab]=b.dataset.id;render();drawGrid()});
+addEventListener('hashchange',()=>{if(D&&readHash()){render();drawGrid()}});
+(async()=>{
+  try{const r=await fetch('data.json');D=await r.json()}catch(e){$('load').textContent='Не удалось загрузить детали. Обнови страницу.';return}
+  for(const s of D.slots)sel[s.key]=D.defaults[s.key]||s.options[0].id;
+  readHash();drawTabs();drawGrid();render();
+  try{const t=new File([new Blob(['x'])],'t.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[t]})&&!window.claude)$('share').hidden=false}catch(e){}
+})();
+setTimeout(async()=>{try{if(window.claude&&claude.use)dl=await claude.use('downloads')}catch(e){}},0);
+}
+</script>
+</body>
+</html>
